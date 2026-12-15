@@ -58,6 +58,12 @@ Complete examples ship in this repo, under `.hukix/skills/`:
   justified dependency additions, reported by severity with
   file/line references. Adapted for Hukix from the ECC
   `security-review` skill (affaan-m/ECC), rewritten from scratch.
+- `verification-loop` — before reporting work done: state a
+  claim a check could falsify, run that check, read the actual
+  output, fix and re-run, and attach the evidence (exact
+  command and result) — never "done" from intention. Adapted
+  for Hukix from the ECC `verification-loop` skill
+  (affaan-m/ECC), rewritten from scratch.
 - `seo-basics` — check titles, descriptions, canonical URLs, crawler
   access and Open Graph previews for public pages, with a worked
   example that connects the delivered HTML to the sitemap.

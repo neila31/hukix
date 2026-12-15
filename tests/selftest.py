@@ -7028,6 +7028,7 @@ class TestSkills(unittest.TestCase):
         self.assertIn("postgres-patterns", skills)
         self.assertIn("document-to-markdown", skills)
         self.assertIn("mobile-first", skills)
+        self.assertIn("verification-loop", skills)
         for name in ("release-notes", "test-writing", "backend-patterns",
                      "accessibility", "agent-security-hardening",
                      "self-teacher", "api-connector-builder",
@@ -7044,7 +7045,7 @@ class TestSkills(unittest.TestCase):
                      "backup-site", "tdd-workflow", "link-check",
                      "document-to-markdown",
                      "postgres-patterns", "mobile-first",
-                     "speed-audit"):
+                     "speed-audit", "verification-loop"):
             desc = skills[name]["description"]
             self.assertTrue(desc, name)
             self.assertNotIn("\n", desc, name)
@@ -7280,6 +7281,18 @@ class TestSkills(unittest.TestCase):
                        "When NOT to use"):
             self.assertIn(needle, rg_body, needle)
         self.assertLessEqual(len(rg_body), 16000)
+        # verification-loop (fixes #524): adapted from ECC,
+        # rewritten for Hukix's proof receipts — falsifiable claim,
+        # falsifying check, read the actual output, fix and re-run,
+        # attach the evidence; never "done" from intention.
+        vl_body = skills["verification-loop"]["body"]
+        for needle in ("ECC", "falsify", "actual output",
+                       "never report \"done\" from intention",
+                       "Worked example", "Proof check",
+                       "When NOT to use", "tests.selftest",
+                       "evidence"):
+            self.assertIn(needle, vl_body, needle)
+        self.assertLessEqual(len(vl_body), 16000)
 
     def test_shipped_api_connector_builder_is_hukix_native(self):
         # Adapted from ECC (fixes #406): the shipped skill must name
